@@ -14,20 +14,19 @@ spec:
       targetRevision: "*"
       helm:
         releaseName: kube-visualizer
+        valueFiles:
+          - $values/observability/kube-visualizer/values.yml
         valuesObject:
           ingress:
             enabled: false
           visualizer:
-            image:
-              tag: "latest@sha256:5abbdf0a4c299ce764d3e2ce72d9d604027fef09959e63f30365eee4e1f0235d"
             resources: {}
           backend:
-            image:
-              tag: "latest@sha256:1984a0d84279a7b0a1d9c8786135ffe6a78583ec9db93351f9206f1d163c3bc3"
             resources: {}
     - path: observability/kube-visualizer
       repoURL: git@github.com:noeulnight/homelab.git
       targetRevision: HEAD
+      ref: values
   syncPolicy:
     automated:
       prune: true

@@ -96,6 +96,23 @@ spec:
           manifestTargets:
             kustomize:
               name: ghcr.io/noeulnight/railroad-frontend
+    - namePattern: kube-visualizer
+      writeBackConfig:
+        gitConfig:
+          writeBackTarget: helmvalues:/observability/kube-visualizer/values.yml
+      images:
+        - alias: backend
+          imageName: ghcr.io/noeulnight/kube-visualizer-backend:latest
+          manifestTargets:
+            helm:
+              name: backend.image.repository
+              tag: backend.image.tag
+        - alias: frontend
+          imageName: ghcr.io/noeulnight/kube-visualizer-frontend:latest
+          manifestTargets:
+            helm:
+              name: visualizer.image.repository
+              tag: visualizer.image.tag
     - namePattern: memehub
       images:
         - alias: api
