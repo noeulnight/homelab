@@ -29,7 +29,7 @@ spec:
               mountPath: /app/data
       containers:
         - name: mail-app
-          image: ghcr.io/noeulnight/mail-app:sha-2aab9c2
+          image: ghcr.io/noeulnight/mail-app:sha-5d4cc23
           ports:
             - name: web
               containerPort: 3000
