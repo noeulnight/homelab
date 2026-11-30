@@ -160,18 +160,6 @@ spec:
           manifestTargets:
             kustomize:
               name: ghcr.io/noeulnight/osmproxy
-    - namePattern: pmail
-      images:
-        - alias: server
-          imageName: ghcr.io/pmh-only/mail:latest
-          manifestTargets:
-            kustomize:
-              name: ghcr.io/pmh-only/mail
-        - alias: worker
-          imageName: ghcr.io/pmh-only/mail-worker:latest
-          manifestTargets:
-            kustomize:
-              name: ghcr.io/pmh-only/mail-worker
     - namePattern: root
       images:
         - alias: root

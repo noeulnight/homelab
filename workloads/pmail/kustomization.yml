@@ -6,3 +6,5 @@ resources:
   - ./deployment.yml
   - ./service.yml
   - ./virtual-service.yml
+  - ./pv.yml
+  - ./pvc.yml

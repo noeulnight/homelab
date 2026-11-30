@@ -1,62 +1,58 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: pmail
+  name: mail-app
   labels:
     app.kubernetes.io/version: v1
 spec:
   revisionHistoryLimit: 0
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
-      app: pmail
+      app: mail-app
   template:
     metadata:
       labels:
-        app: pmail
+        app: mail-app
         app.kubernetes.io/version: v1
     spec:
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      initContainers:
+        - name: initialize-data-permissions
+          image: busybox:1.37
+          command: ["chown", "1000:1000", "/app/data"]
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
       containers:
-        - name: pmail
-          image: ghcr.io/pmh-only/mail:latest
+        - name: mail-app
+          image: ghcr.io/noeulnight/mail-app:sha-9db1208
           ports:
             - name: web
               containerPort: 3000
           env:
-            - name: NODE_ENV
-              value: production
-            - name: HOST
-              value: 0.0.0.0
-            - name: PORT
-              value: "3000"
-          envFrom:
-            - secretRef:
-                name: pmail-secret
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: pmail-worker
-  labels:
-    app.kubernetes.io/version: v1
-spec:
-  revisionHistoryLimit: 0
-  replicas: 1
-  selector:
-    matchLabels:
-      app: pmail-worker
-  template:
-    metadata:
-      labels:
-        app: pmail-worker
-        app.kubernetes.io/version: v1
-    spec:
-      containers:
-        - name: pmail-worker
-          image: ghcr.io/pmh-only/mail-worker:latest
-          env:
-            - name: NODE_ENV
-              value: production
-          envFrom:
-            - secretRef:
-                name: pmail-secret
+            - name: ORIGIN
+              value: https://mail.lth.so
+            - name: MASTER_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: mail-app-secret
+                  key: MASTER_KEY
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: web
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: web
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: mail-app-pvc

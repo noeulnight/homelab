@@ -1,4 +1,0 @@
-kustomize:
-  images:
-  - ghcr.io/pmh-only/mail=ghcr.io/pmh-only/mail:latest@sha256:0535270703a154257f6bed1796a902b1b1075e8cd236e86642eac10cb74de823
-  - ghcr.io/pmh-only/mail-worker=ghcr.io/pmh-only/mail-worker:latest@sha256:3625c6e0ac43eea5f92abfb90844ee23b53057b86bf70010a590fd21d1aa83e1

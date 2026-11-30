@@ -7,7 +7,7 @@ metadata:
     app.kubernetes.io/part-of: pmail
 spec:
   selector:
-    app: pmail
+    app: mail-app
   ports:
     - name: web
       protocol: TCP
