@@ -36,6 +36,8 @@ spec:
           env:
             - name: ORIGIN
               value: https://mail.lth.so
+            - name: MAX_MAIL_CACHE_BYTES
+              value: "32212254720"
             - name: MASTER_KEY
               valueFrom:
                 secretKeyRef:
