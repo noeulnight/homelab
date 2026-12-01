@@ -1,3 +1,3 @@
 kustomize:
   images:
-  - ghcr.io/noeulnight/mail-app=ghcr.io/noeulnight/mail-app:latest@sha256:675638706e1dd5cdab2c52377c5e0ca0162375c4a36513d51ed78b664fc88066
+  - ghcr.io/noeulnight/mail-app=ghcr.io/noeulnight/mail-app:latest@sha256:b3697f27891133d9463a94485488cdd447f693510448aeada7448a1103f660f8
