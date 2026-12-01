@@ -160,6 +160,13 @@ spec:
           manifestTargets:
             kustomize:
               name: ghcr.io/noeulnight/osmproxy
+    - namePattern: pmail
+      images:
+        - alias: mail-app
+          imageName: ghcr.io/noeulnight/mail-app:latest
+          manifestTargets:
+            kustomize:
+              name: ghcr.io/noeulnight/mail-app
     - namePattern: root
       images:
         - alias: root
