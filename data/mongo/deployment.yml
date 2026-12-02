@@ -2,6 +2,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: mongo
+  annotations:
+    argocd.argoproj.io/sync-options: ServerSideApply=false
 spec:
   revisionHistoryLimit: 0
   replicas: 1
