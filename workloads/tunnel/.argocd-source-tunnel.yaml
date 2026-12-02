@@ -1,4 +1,4 @@
 kustomize:
   images:
-  - ghcr.io/noeulnight/hole-api=ghcr.io/noeulnight/hole-api:latest@sha256:ce3a1177499652e32b4e80152e3fad02be0607b34050ee1b327e235a39b041eb
-  - ghcr.io/noeulnight/hole-web=ghcr.io/noeulnight/hole-web:latest@sha256:c5c7c93668f02a4d772626baa9c700ae27ea4c6dc3aaa870319303291ed37dc1
+  - ghcr.io/noeulnight/hole-api=ghcr.io/noeulnight/hole-api:latest@sha256:0573a84820cc24a732399c698d5267096949cc1332de336ef8ab64e91d2a393a
+  - ghcr.io/noeulnight/hole-web=ghcr.io/noeulnight/hole-web:latest@sha256:da546d9b15e27b77072b4ca265bc0367a812c6d6d6d2033dda5e992f3c1fa751
