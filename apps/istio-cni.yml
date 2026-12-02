@@ -18,6 +18,8 @@ spec:
       releaseName: istio-cni
       values: |
         profile: ambient
+        podAnnotations:
+          kubectl.kubernetes.io/restartedAt: "2026-12-02T00:58:00Z"
         global:
           platform: k3s
         cniConfDir: /var/lib/rancher/k3s/agent/etc/cni/net.d
