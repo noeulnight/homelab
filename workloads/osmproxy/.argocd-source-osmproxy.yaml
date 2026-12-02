@@ -1,3 +1,3 @@
 kustomize:
   images:
-  - ghcr.io/noeulnight/osmproxy=ghcr.io/noeulnight/osmproxy:latest@sha256:35ebdbd8819d80e284627fe15640f7e8ee3056a0e715271277e78ee27d74d617
+  - ghcr.io/noeulnight/osmproxy=ghcr.io/noeulnight/osmproxy:latest@sha256:5d8934afbbddd1ec5a038e554f174af228c394dbc361a4c403572fdbe879d734
