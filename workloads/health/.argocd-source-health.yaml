@@ -1,4 +1,0 @@
-kustomize:
-  images:
-  - ghcr.io/noeulnight/health-api=ghcr.io/noeulnight/health-api:latest@sha256:066dd20c603735bde977838754a27ae317e59df70c2fdf650d42286c811d4381
-  - ghcr.io/noeulnight/health-web=ghcr.io/noeulnight/health-web:latest@sha256:280b6d700a0e6045b027d859073fe803f1880f9e9f390105a4c70e4b4013d37c
