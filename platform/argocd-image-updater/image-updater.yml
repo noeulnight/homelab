@@ -186,13 +186,6 @@ spec:
           manifestTargets:
             kustomize:
               name: ghcr.io/noeulnight/sikdae-frontend
-    - namePattern: slash
-      images:
-        - alias: slash
-          imageName: yourselfhosted/slash:latest
-          manifestTargets:
-            kustomize:
-              name: yourselfhosted/slash
     - namePattern: spotify
       images:
         - alias: server
