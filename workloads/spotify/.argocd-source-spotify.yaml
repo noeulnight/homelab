@@ -1,5 +1,5 @@
 kustomize:
   images:
-  - ghcr.io/noeulnight/spotify-stat-server=ghcr.io/noeulnight/spotify-stat-server:latest@sha256:7ea03d04fb05829241413b9692a80165db5cb4a2be841c6f709dcb09c044b4d5
-  - ghcr.io/noeulnight/spotify-stat-client=ghcr.io/noeulnight/spotify-stat-client:latest@sha256:1f7ca210b8ca3fd87e1fd53cd0479aa55f553cfc7df879f3b9abd972a21b60fb
+  - ghcr.io/noeulnight/spotify-stat-server=ghcr.io/noeulnight/spotify-stat-server:latest@sha256:0298462b45642cfae3c9505f293639cfd27abdb3e24f5f5faf6b164dccbf7793
+  - ghcr.io/noeulnight/spotify-stat-client=ghcr.io/noeulnight/spotify-stat-client:latest@sha256:21e9da8472e7ada9f0c93a8d6d1c3455726e6fb56d74cdbb834792d7b483cdcd
   - ghcr.io/noeulnight/spotify-canvas-api=ghcr.io/noeulnight/spotify-canvas-api:latest@sha256:06a1a50c0290187b8d9d8d4479874e7de8360b99e1450a8a11865961872b34dc
