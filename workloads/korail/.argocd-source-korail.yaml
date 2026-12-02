@@ -1,4 +1,4 @@
 kustomize:
   images:
-  - ghcr.io/noeulnight/railroad-backend=ghcr.io/noeulnight/railroad-backend:latest@sha256:8bfc0cb883a205c657857cd5a55e3b7c74e901da564ef77d6ff576c283dc4070
-  - ghcr.io/noeulnight/railroad-frontend=ghcr.io/noeulnight/railroad-frontend:latest@sha256:d875ce907df625fb94645593bb156a3c2460c9f48433ed52979c16cd0853a0f5
+  - ghcr.io/noeulnight/railroad-backend=ghcr.io/noeulnight/railroad-backend:latest@sha256:136ff56ec8d70190ffa003f8700d5ce7174a76d30fd814ca1098cf57a9a5d958
+  - ghcr.io/noeulnight/railroad-frontend=ghcr.io/noeulnight/railroad-frontend:latest@sha256:2c671fbe9fcfd211241aec8296cdbaa8a3aad6f272f5f53683ca3e326531c961
