@@ -1,4 +1,4 @@
 kustomize:
   images:
-  - ghcr.io/noeulnight/sikdae-backend=ghcr.io/noeulnight/sikdae-backend:latest@sha256:6df74cd9505d132218cf21da355b887a9741c9d80488f1a3ebca937e6168b7f7
-  - ghcr.io/noeulnight/sikdae-frontend=ghcr.io/noeulnight/sikdae-frontend:latest@sha256:0e7af04c77c8fae0e809ea537d8e4bf71f2e1b08d81240993a48a7b20d1f9f07
+  - ghcr.io/noeulnight/sikdae-backend=ghcr.io/noeulnight/sikdae-backend:latest@sha256:77114c918d40ec58e082955bf4cbcfd1a9f8fa1a9fdfc77224673ac38e6e721b
+  - ghcr.io/noeulnight/sikdae-frontend=ghcr.io/noeulnight/sikdae-frontend:latest@sha256:49849a0cff3f2df79a0ab4add870bd2606315b37cdab5a4c363a3209621a87b2
