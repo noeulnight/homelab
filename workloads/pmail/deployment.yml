@@ -34,6 +34,8 @@ spec:
             - name: web
               containerPort: 3000
           env:
+            - name: MAIL_PROCESS
+              value: web
             - name: ORIGIN
               value: https://mail.lth.so
             - name: MAX_MAIL_CACHE_BYTES
@@ -43,6 +45,12 @@ spec:
                 secretKeyRef:
                   name: mail-app-secret
                   key: MASTER_KEY
+          startupProbe:
+            httpGet:
+              path: /health/ready
+              port: web
+            periodSeconds: 2
+            failureThreshold: 60
           readinessProbe:
             httpGet:
               path: /health/ready
@@ -51,6 +59,40 @@ spec:
             httpGet:
               path: /health/live
               port: web
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+        - name: mail-worker
+          image: ghcr.io/noeulnight/mail-app:latest
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              until node -e 'fetch("http://127.0.0.1:3000/health/ready", { signal: AbortSignal.timeout(1000) }).then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))'; do sleep 1; done
+              exec node apps/server/dist/index.mjs
+          env:
+            - name: MAIL_PROCESS
+              value: worker
+            - name: ORIGIN
+              value: https://mail.lth.so
+            - name: MAX_MAIL_CACHE_BYTES
+              value: "32212254720"
+            - name: MASTER_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: mail-app-secret
+                  key: MASTER_KEY
+          startupProbe:
+            exec: &worker_probe
+              command:
+                - node
+                - -e
+                - 'fetch("http://127.0.0.1:3001/health/live", { signal: AbortSignal.timeout(1000) }).then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))'
+            timeoutSeconds: 2
+            periodSeconds: 2
+            failureThreshold: 60
+          livenessProbe:
+            exec: *worker_probe
+            timeoutSeconds: 2
           volumeMounts:
             - name: data
               mountPath: /app/data
