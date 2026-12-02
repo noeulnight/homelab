@@ -32,13 +32,6 @@ spec:
           manifestTargets:
             kustomize:
               name: ghcr.io/noeulnight/bridge
-    - namePattern: code-server
-      images:
-        - alias: code-server
-          imageName: ghcr.io/coder/code-server:latest
-          manifestTargets:
-            kustomize:
-              name: ghcr.io/coder/code-server
     - namePattern: codex-lb
       images:
         - alias: codex-lb
