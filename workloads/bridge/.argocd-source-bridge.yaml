@@ -1,3 +1,3 @@
 kustomize:
   images:
-  - ghcr.io/noeulnight/bridge=ghcr.io/noeulnight/bridge:latest@sha256:d3f128e2f29ece54827a136294c5fa4b8a3882fc006a99909d4be2b2dc04094e
+  - ghcr.io/noeulnight/bridge=ghcr.io/noeulnight/bridge:latest@sha256:0396c7798f1c11e479b512e9942bb7887de2158a96c0e0e957fd7068c8e08e46
