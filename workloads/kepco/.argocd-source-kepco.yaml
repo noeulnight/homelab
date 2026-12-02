@@ -1,3 +1,3 @@
 kustomize:
   images:
-  - ghcr.io/noeulnight/kepco=ghcr.io/noeulnight/kepco:latest@sha256:015c817f9220ca03e85b3f4719863a545d4b86782802435ebaa04e7687479853
+  - ghcr.io/noeulnight/kepco=ghcr.io/noeulnight/kepco:latest@sha256:12dc561ff8cd5878dd693744399da98a55644f9e45e88eb7c2a1cf5680362f24
