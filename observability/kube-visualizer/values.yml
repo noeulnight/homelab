@@ -1,7 +1,7 @@
 backend:
   image:
     repository: ghcr.io/noeulnight/kube-visualizer-backend
-    tag: "latest@sha256:1984a0d84279a7b0a1d9c8786135ffe6a78583ec9db93351f9206f1d163c3bc3"
+    tag: "latest@sha256:b7d26a042a70292e5acc6592a0cacf66117f184810bf19d6958769993b50e883"
 visualizer:
   image:
     repository: ghcr.io/noeulnight/kube-visualizer-frontend
