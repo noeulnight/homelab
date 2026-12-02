@@ -20,7 +20,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: enable-vector
-          image: pgvector/pgvector:pg17-trixie@sha256:01215e09bd4bd582d20230e025b6c971deeeffee49ceef1aae167e839cb62a7e
+          image: pgvector/pgvector:pg17-trixie@sha256:89947206f52eac3a9df9b663df7e76987cbdc623be6576b3a524953d568700d7
           command: [psql]
           args:
             - --no-psqlrc

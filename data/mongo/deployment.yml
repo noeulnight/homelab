@@ -5,6 +5,8 @@ metadata:
 spec:
   revisionHistoryLimit: 0
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: mongo
@@ -15,7 +17,7 @@ spec:
     spec:
       containers:
         - name: mongo
-          image: public.ecr.aws/docker/library/mongo:latest
+          image: public.ecr.aws/docker/library/mongo:9.0.8@sha256:b0c835c26e5997413e985000f1013c275377cd9607761c1784d486f6dd620b7f
           command:
             - /bin/bash
             - -lc

@@ -242,7 +242,7 @@ spec:
     spec:
       containers:
         - name: postgres
-          image: imresamu/postgis:17-3.5-alpine
+          image: imresamu/postgis:17-3.5-alpine@sha256:dc635e3ca7f74dd119c48e3f2198cb02f1aadefabd471faec30a02a8e2a0efbc
           resources:
             limits:
               cpu: "1"

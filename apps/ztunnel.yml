@@ -13,7 +13,7 @@ spec:
   source:
     chart: ztunnel
     repoURL: https://istio-release.storage.googleapis.com/charts
-    targetRevision: "1.30.7"
+    targetRevision: "1.30.8"
     helm:
       releaseName: ztunnel
       values: |

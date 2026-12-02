@@ -2,13 +2,13 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: argocd
 resources:
-  - https://raw.githubusercontent.com/argoproj/argo-cd/c2b1e3017e2cec86b122172e861dcd026453ae44/manifests/install.yaml
+  - https://raw.githubusercontent.com/argoproj/argo-cd/70204ad7508c42758f196a6fdbf81e6e798ad51a/manifests/install.yaml
   - ./virtual-service.yml
   - ./destination-rule.yml
 images:
   - name: quay.io/argoproj/argocd
-    newTag: v3.5.6
-    digest: sha256:8e5cc5bb008df8a09dba439462e58c94c55b7735888d3ebde0c25fc05e4e5335
+    newTag: v3.5.9
+    digest: sha256:3b7416d6a448f3cb9c445fb72f90b4f76be204f4541cd146115e53c8534a8d5a
   - name: public.ecr.aws/docker/library/redis
     newName: redis
     newTag: 8.2.11-alpine
