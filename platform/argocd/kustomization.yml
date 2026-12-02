@@ -12,7 +12,7 @@ images:
   - name: public.ecr.aws/docker/library/redis
     newName: redis
     newTag: 8.2.11-alpine
-    digest: sha256:489a769e0a54dc245896132a15c72d2bc7296719954da99398f43a3877e5f8eb
+    digest: sha256:da23c2478319ceb4903857d77a2fd7aa5137d9e9d4c8165dafbacedac6403e95
   - name: ghcr.io/dexidp/dex
     newTag: v2.46.1
     digest: sha256:65b72ca0f4b0bf6d4ada84ec21da8851782563404ac7b8f926923d27ceced9ab
