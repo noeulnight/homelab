@@ -32,13 +32,6 @@ spec:
           manifestTargets:
             kustomize:
               name: ghcr.io/noeulnight/bridge
-    - namePattern: codex-lb
-      images:
-        - alias: codex-lb
-          imageName: ghcr.io/aafqaq/codex-lb-enhanced:latest
-          manifestTargets:
-            kustomize:
-              name: ghcr.io/aafqaq/codex-lb-enhanced
     - namePattern: doclane
       images:
         - alias: backend
