@@ -1,3 +1,3 @@
 kustomize:
   images:
-  - ghcr.io/noeulnight/kube-badges=ghcr.io/noeulnight/kube-badges:latest@sha256:b95864a6ad83bd12f274f6378ace78e56dd9f7d316c3e5959f9481470d96110a
+  - ghcr.io/noeulnight/kube-badges=ghcr.io/noeulnight/kube-badges:latest@sha256:b84f90fc64145e63be56514f92bcd5453326a9dcb837f7692ce1b928ad0e2b92
