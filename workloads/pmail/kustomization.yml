@@ -3,6 +3,7 @@ kind: Kustomization
 namespace: pmail
 resources:
   - ./secret.yml
+  - ./mail-app-secret.yml
   - ./deployment.yml
   - ./service.yml
   - ./virtual-service.yml
