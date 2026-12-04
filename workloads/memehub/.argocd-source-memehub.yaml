@@ -1,4 +1,4 @@
 kustomize:
   images:
-  - ghcr.io/noeulnight/memehub-api=ghcr.io/noeulnight/memehub-api:latest@sha256:32c1fae5c15d03222910696b8b1c7aed5258d9a762c1d5490ecb79f176e00233
+  - ghcr.io/noeulnight/memehub-api=ghcr.io/noeulnight/memehub-api:latest@sha256:fed8d5c073f5f85b4078837387831e1069a42b378714c6710aae76a2c138681a
   - ghcr.io/noeulnight/memehub-web=ghcr.io/noeulnight/memehub-web:latest@sha256:e815f37d3ab27aaab8ba23353182d66b3a9c3a8323182ef4caf80e61fad4ffbf
