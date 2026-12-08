@@ -1,0 +1,93 @@
+apiVersion: networking.istio.io/v1alpha3
+kind: EnvoyFilter
+metadata:
+  name: umami-inject
+  namespace: istio-ingress
+spec:
+  workloadSelector:
+    labels:
+      istio: ingress
+  configPatches:
+    - applyTo: HTTP_FILTER
+      match:
+        context: GATEWAY
+        listener:
+          filterChain:
+            filter:
+              name: envoy.filters.network.http_connection_manager
+              subFilter:
+                name: envoy.filters.http.router
+      patch:
+        operation: INSERT_BEFORE
+        value:
+          name: umami-inject.lua
+          typed_config:
+            "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+            default_source_code:
+              inline_string: |
+                -- Inject the Umami tracker into HTML responses of every host
+                -- except the denylist below. Streams chunks (no full buffering).
+                local WEBSITE_ID = "2bd76a8a-1d1f-4caf-b1e7-282814acb736"
+                local SRC = "https://analytics.lth.so/p.js"
+                local MD = "umami.inject"
+
+                -- first label of *.lth.so / *.limtaehyun.dev
+                local DENY_SUB = {
+                  auth = true, bridge = true, workflow = true,        -- authentik / login
+                  argo = true, monitoring = true, rustfs = true,      -- admin UIs
+                  s3 = true, dns = true, mail = true,
+                  analytics = true,                                   -- umami itself
+                  tunnel = true,                                      -- tunneled third-party apps
+                  ntfy = true, osm = true, ["mta-sts"] = true, badges = true, -- non-HTML
+                }
+                local DENY_PATH = {
+                  ["blog.lth.so"] = { "/ghost" },                     -- ghost admin
+                }
+
+                local function denied(host, path)
+                  for _, base in ipairs({ "lth.so", "limtaehyun.dev" }) do
+                    if host ~= base and host:sub(-#base - 1) == "." .. base then
+                      local labels = host:sub(1, -#base - 2)
+                      local last = labels:match("([^.]+)$")          -- x.s3.lth.so -> s3
+                      if DENY_SUB[last] or DENY_SUB[labels:match("^([^.]+)")] then
+                        return true
+                      end
+                    end
+                  end
+                  for _, p in ipairs(DENY_PATH[host] or {}) do
+                    if path:sub(1, #p) == p then return true end
+                  end
+                  return false
+                end
+
+                function envoy_on_request(h)
+                  local hd = h:headers()
+                  if hd:get(":method") ~= "GET" then return end
+                  if not (hd:get("accept") or ""):find("text/html", 1, true) then return end
+                  local host = string.lower(hd:get(":authority") or ""):gsub(":%d+$", "")
+                  if denied(host, hd:get(":path") or "/") then return end
+                  hd:remove("accept-encoding")
+                  h:streamInfo():dynamicMetadata():set(MD, "inject", "1")
+                end
+
+                function envoy_on_response(h)
+                  local md = h:streamInfo():dynamicMetadata():get(MD)
+                  if not md or md["inject"] ~= "1" then return end
+                  local hd = h:headers()
+                  if hd:get(":status") ~= "200" then return end
+                  if not (hd:get("content-type") or ""):find("text/html", 1, true) then return end
+                  if hd:get("content-encoding") or hd:get("content-security-policy") then return end
+                  hd:remove("content-length")
+                  local tag = '<script defer src="' .. SRC .. '" data-website-id="' .. WEBSITE_ID .. '"></script>'
+                  local done = false
+                  for chunk in h:bodyChunks() do
+                    if not done then
+                      local s = chunk:getBytes(0, chunk:length())
+                      local i = s:find("</head>", 1, true)
+                      if i then
+                        chunk:setBytes(s:sub(1, i - 1) .. tag .. s:sub(i))
+                        done = true
+                      end
+                    end
+                  end
+                end
