@@ -1,0 +1,15 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: umami
+spec:
+  hosts:
+    - "analytics.lth.so"
+  gateways:
+    - istio-ingress/public-gateway
+  http:
+    - route:
+        - destination:
+            host: umami-service.umami.svc.cluster.local
+            port:
+              number: 3000

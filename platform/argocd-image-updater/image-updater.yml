@@ -208,6 +208,13 @@ spec:
           manifestTargets:
             kustomize:
               name: ghcr.io/noeulnight/hole-web
+    - namePattern: umami
+      images:
+        - alias: umami
+          imageName: ghcr.io/umami-software/umami:3
+          manifestTargets:
+            kustomize:
+              name: ghcr.io/umami-software/umami
     - namePattern: wakapi
       images:
         - alias: wakapi

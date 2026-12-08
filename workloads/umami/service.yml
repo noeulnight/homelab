@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: umami-service
+  labels:
+    app.kubernetes.io/name: umami-service
+    app.kubernetes.io/part-of: umami
+spec:
+  selector:
+    app: umami
+  ports:
+    - name: http
+      protocol: TCP
+      port: 3000
+      targetPort: 3000
