@@ -8,6 +8,21 @@ spec:
   gateways:
     - istio-ingress/public-gateway
   http:
+    # OIDC login/logout handled by the umami-sso sidecar
+    - match:
+        - uri:
+            exact: /login
+        - uri:
+            prefix: /login/
+        - uri:
+            exact: /logout
+        - uri:
+            prefix: /logout/
+      route:
+        - destination:
+            host: umami-service.umami.svc.cluster.local
+            port:
+              number: 8000
     - route:
         - destination:
             host: umami-service.umami.svc.cluster.local

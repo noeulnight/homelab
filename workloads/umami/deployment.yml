@@ -34,6 +34,11 @@ spec:
                   key: APP_SECRET
             - name: DISABLE_TELEMETRY
               value: "1"
+            # non-default names so common ad-block rules don't match
+            - name: TRACKER_SCRIPT_NAME
+              value: p.js
+            - name: COLLECT_API_ENDPOINT
+              value: /api/p
           resources:
             requests:
               cpu: 20m
@@ -52,3 +57,39 @@ spec:
               port: 3000
             initialDelaySeconds: 60
             periodSeconds: 30
+        - name: sso
+          image: codeberg.org/vanutp/umami-sso:latest@sha256:4ff13a18f195a218c022d07757be0ff00a139db96a43cc300255d31100aee9f1
+          ports:
+            - containerPort: 8000
+          env:
+            - name: UMAMI_OIDC_ISSUER_URL
+              value: https://auth.lth.so/application/o/umami/
+            - name: UMAMI_OIDC_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: umami-sso-secrets
+                  key: UMAMI_OIDC_CLIENT_ID
+            - name: UMAMI_OIDC_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: umami-sso-secrets
+                  key: UMAMI_OIDC_CLIENT_SECRET
+            - name: UMAMI_OIDC_USE_PKCE
+              value: "true"
+            - name: UMAMI_BASE_URL
+              value: https://analytics.lth.so
+            - name: UMAMI_APP_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: umami-secrets
+                  key: APP_SECRET
+            - name: UMAMI_ADMIN_UUID
+              value: 41e2b680-648e-4b09-bcd7-3e2b10c06264
+            - name: UMAMI_SESSION_DURATION_HOURS
+              value: "168"
+          resources:
+            requests:
+              cpu: 5m
+              memory: 16Mi
+            limits:
+              memory: 64Mi

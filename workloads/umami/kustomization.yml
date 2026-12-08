@@ -3,6 +3,7 @@ kind: Kustomization
 namespace: umami
 resources:
   - ./secret.yml
+  - ./sso-secret.yml
   - ./deployment.yml
   - ./service.yml
   - ./virtual-service.yml
