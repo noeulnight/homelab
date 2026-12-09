@@ -1,3 +1,3 @@
 kustomize:
   images:
-  - ghcr.io/n8n-io/n8n=ghcr.io/n8n-io/n8n:stable@sha256:711ef4abc9c40831af146ee4ee462761af299e24b204d05544f1f95acb325da2
+  - ghcr.io/n8n-io/n8n=ghcr.io/n8n-io/n8n:stable@sha256:20463bad8ef47097b348600b0fdad221b45776ef355e490b4c12af74ced90e2d
