@@ -1,3 +1,3 @@
 kustomize:
   images:
-  - ghost=ghost:6-alpine@sha256:4f6a8f05bb051fd295b0798f6acaf4b74d988ecb9bf19a6f17828e1f2c746947
+  - ghost=ghost:6-alpine@sha256:411d33101a3833ab6a12656234ce9c64cd2fec3670579e5bff79fdac539a65ba
