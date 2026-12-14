@@ -1,3 +1,3 @@
 kustomize:
   images:
-  - ghcr.io/noeulnight/root=ghcr.io/noeulnight/root:latest@sha256:6bad1b2375da17b123dc922e9b51612c29c1e5e37213d9f2168845392276e266
+  - ghcr.io/noeulnight/root=ghcr.io/noeulnight/root:latest@sha256:b2f5d049afdccd07412832764bd261c882c36f0817b6acc0d365080d5e2b8eaa
