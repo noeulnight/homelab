@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tokscale
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: tokscale
+  template:
+    metadata:
+      labels:
+        app: tokscale
+    spec:
+      imagePullSecrets:
+        - name: ghcr-pull
+      containers:
+        - name: tokscale
+          image: ghcr.io/noeulnight/tokscale@sha256:3cf46817e37731a3d7b8b534766ad60dae7e4f0b7711cfc3a8f12d83d7ab3b7d
+          ports:
+            - name: http
+              containerPort: 3000
+          env:
+            - name: APP_URL
+              value: https://llm.lth.so
+            - name: DATABASE_SSL
+              value: "false"
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: tokscale-secret
+                  key: DATABASE_URL
+            - name: OIDC_ISSUER
+              value: https://auth.lth.so/application/o/tokscale/
+            - name: OIDC_CLIENT_ID
+              value: tokscale
+            - name: OIDC_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: tokscale-secret
+                  key: OIDC_CLIENT_SECRET
+          startupProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            timeoutSeconds: 5

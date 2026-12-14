@@ -1,0 +1,15 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: tokscale
+spec:
+  hosts:
+    - llm.lth.so
+  gateways:
+    - istio-ingress/public-gateway
+  http:
+    - route:
+        - destination:
+            host: tokscale-service.tokscale.svc.cluster.local
+            port:
+              number: 3000
