@@ -44,6 +44,15 @@ spec:
           manifestTargets:
             kustomize:
               name: ghcr.io/documentlane/doclane-frontend
+    - namePattern: ezkorail
+      images:
+        - alias: ezkorail
+          imageName: ghcr.io/noeulnight/ezkorail:latest
+          commonUpdateSettings:
+            pullSecret: pullsecret:argocd/ghcr-pull
+          manifestTargets:
+            kustomize:
+              name: ghcr.io/noeulnight/ezkorail
     - namePattern: ghost
       images:
         - alias: ghost

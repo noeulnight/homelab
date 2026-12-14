@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ezkorail
+spec:
+  revisionHistoryLimit: 0
+  # SQLite on a RWO volume: never run two pods against the same database.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: ezkorail
+  template:
+    metadata:
+      labels:
+        app: ezkorail
+    spec:
+      imagePullSecrets:
+        - name: ghcr-pull
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      initContainers:
+        # hostPath volumes ignore fsGroup; the app writes its SQLite files as uid 1000.
+        - name: initialize-data-permissions
+          image: busybox:1.37
+          command: ["chown", "1000:1000", "/data"]
+          securityContext:
+            runAsUser: 0
+            runAsGroup: 0
+          volumeMounts:
+            - name: ezkorail-data
+              mountPath: /data
+      containers:
+        - name: ezkorail
+          image: ghcr.io/noeulnight/ezkorail:latest
+          ports:
+            - containerPort: 3000
+          env:
+            # Only reachable through the authentik proxy outpost.
+            - name: ALLOWED_HOSTS
+              value: korail.lth.so
+            - name: TRUST_PROXY
+              value: "true"
+          volumeMounts:
+            - name: ezkorail-data
+              mountPath: /data
+          readinessProbe:
+            httpGet:
+              path: /api/tasks
+              port: 3000
+              httpHeaders:
+                - name: Host
+                  value: korail.lth.so
+            periodSeconds: 10
+      volumes:
+        - name: ezkorail-data
+          persistentVolumeClaim:
+            claimName: ezkorail-pvc

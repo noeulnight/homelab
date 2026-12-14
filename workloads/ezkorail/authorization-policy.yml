@@ -1,0 +1,20 @@
+# The app has no login of its own: only the authentik outpost may reach it,
+# so the tailnet subnet route and other pods cannot bypass authentication.
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: ezkorail-authentik-only
+spec:
+  selector:
+    matchLabels:
+      app: ezkorail
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals:
+              - cluster.local/ns/authentik/sa/authentik
+      to:
+        - operation:
+            ports:
+              - "3000"

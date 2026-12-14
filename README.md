@@ -34,7 +34,7 @@ flowchart LR
 
 Argo CD `Application` resources live under `apps/`. Each application points at an in-repo Kustomize path, a Helm chart, or both.
 
-### Public Endpoints (25)
+### Public Endpoints (26)
 
 | App | Namespace | Primary URL | Aliases |
 | --- | --- | --- | --- |
@@ -46,6 +46,7 @@ Argo CD `Application` resources live under `apps/`. Each application points at a
 | `code-server` | `code-server` | <https://code.lth.so> | - |
 | `crypto-news` | `crypto-news` | <https://cryptonews.lth.so> | - |
 | `doclane` | `doclane` | <https://book.lth.so> | - |
+| `ezkorail` | `ezkorail` | <https://korail.lth.so> | - |
 | `ghost` | `ghost` | <https://blog.lth.so> | - |
 | `grafana` | `grafana` | <https://monitoring.lth.so> | <https://monitoring.limtaehyun.dev> |
 | `kepco` | `kepco` | <https://kepco.lth.so> | - |
