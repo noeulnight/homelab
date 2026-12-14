@@ -18,7 +18,7 @@ spec:
         - name: ghcr-pull
       containers:
         - name: tokscale
-          image: ghcr.io/noeulnight/tokscale@sha256:3cf46817e37731a3d7b8b534766ad60dae7e4f0b7711cfc3a8f12d83d7ab3b7d
+          image: ghcr.io/noeulnight/tokscale@sha256:6ca2605e4511d64ee47ab6da4c5a917579a19857e9645969a1d2f24201b8b03d
           ports:
             - name: http
               containerPort: 3000
