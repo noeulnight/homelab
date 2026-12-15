@@ -6,5 +6,6 @@ resources:
   - ./ghcr-pull.yml
   - ./secret.yml
   - ./avatar-storage.yml
+  - ./github-oauth.yml
   - ./service.yml
   - ./virtual-service.yml
