@@ -18,7 +18,7 @@ spec:
         - name: ghcr-pull
       containers:
         - name: tokscale
-          image: ghcr.io/noeulnight/tokscale@sha256:5e7a3f49f38fc2a0b1e1198a6bb3d7227820f89fa2f7ab90b9bbb9e2d006b571
+          image: ghcr.io/noeulnight/tokscale@sha256:7ca3a40d990cc35ace0ac7d1f3686afb795165ad7d4f40848d143b284109a324
           ports:
             - name: http
               containerPort: 3000
@@ -41,6 +41,32 @@ spec:
                 secretKeyRef:
                   name: tokscale-secret
                   key: OIDC_CLIENT_SECRET
+            - name: AVATAR_S3_ENDPOINT
+              value: http://rustfs-svc.rustfs.svc.cluster.local:9000
+            - name: AVATAR_S3_BUCKET
+              value: tokscale-avatars
+            - name: AVATAR_S3_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: tokscale-avatar-storage
+                  key: AVATAR_S3_ACCESS_KEY_ID
+            - name: AVATAR_S3_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: tokscale-avatar-storage
+                  key: AVATAR_S3_SECRET_ACCESS_KEY
+            - name: GITHUB_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: tokscale-github-oauth
+                  key: GITHUB_CLIENT_ID
+                  optional: true
+            - name: GITHUB_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: tokscale-github-oauth
+                  key: GITHUB_CLIENT_SECRET
+                  optional: true
           startupProbe:
             httpGet:
               path: /

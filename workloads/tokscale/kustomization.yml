@@ -5,5 +5,6 @@ resources:
   - ./deployment.yml
   - ./ghcr-pull.yml
   - ./secret.yml
+  - ./avatar-storage.yml
   - ./service.yml
   - ./virtual-service.yml
