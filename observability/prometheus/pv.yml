@@ -14,7 +14,7 @@ metadata:
     app: prometheus
 spec:
   capacity:
-    storage: 20Gi
+    storage: 10Gi  # must equal PVC status capacity, else kubelet loops on "expandable plugin"
   accessModes:
     - ReadWriteOnce
   storageClassName: local-path-retain
