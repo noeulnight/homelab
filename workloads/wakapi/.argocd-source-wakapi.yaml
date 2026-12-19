@@ -1,3 +1,3 @@
 kustomize:
   images:
-  - ghcr.io/muety/wakapi=ghcr.io/muety/wakapi:latest@sha256:4f2a2d0a3cc299e73a9ec2298f43e2beb7a3ff99892c04983d505a98cb6ae7df
+  - ghcr.io/muety/wakapi=ghcr.io/muety/wakapi:latest@sha256:db9ad9850b336f529a72c8186746073bdf90e1a8f46eb81aea63537b1354da14
