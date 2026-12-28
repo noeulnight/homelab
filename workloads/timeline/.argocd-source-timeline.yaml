@@ -1,3 +1,3 @@
 kustomize:
   images:
-  - freikin/dawarich=freikin/dawarich:latest@sha256:6432398a52e483930f6bdde02875ca8742e9be6973f9b65365f376fa2395c635
+  - freikin/dawarich=freikin/dawarich:latest@sha256:6e2e6211595dc6c093c89395292fc850206ad88b569bbeb85806679ff3817c18
