@@ -1,4 +1,4 @@
 kustomize:
   images:
   - technitium/dns-server=technitium/dns-server:latest@sha256:eb48ac5c135f4ab936b536f74f853d53e15ab39ef37fdbc9598a089b90d9f245
-  - ghcr.io/noeulnight/technitium-exporter=ghcr.io/noeulnight/technitium-exporter:master@sha256:ab9c5ee15cadcae72a4bd4ca6e957aaa128d880d35b4493c507c3080ea329ea6
+  - ghcr.io/noeulnight/technitium-exporter=ghcr.io/noeulnight/technitium-exporter:master@sha256:2ee467764c44cf57dc3c2c5e64d9d3e736acdd3a586cf93da42949d5e2424b3b
