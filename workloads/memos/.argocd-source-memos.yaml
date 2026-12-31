@@ -1,3 +1,3 @@
 kustomize:
   images:
-  - neosmemo/memos=neosmemo/memos:canary@sha256:31bc0b70a80835eb2bd6b421cb75e8d5422e969daf3ea862c3590f51a8c86dde
+  - neosmemo/memos=neosmemo/memos:canary@sha256:df61998094302622fdf3f73bd1e39cad4e2e77a1cee4d3fafc60004810d5e125
