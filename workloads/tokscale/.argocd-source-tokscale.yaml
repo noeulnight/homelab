@@ -1,0 +1,3 @@
+kustomize:
+  images:
+  - ghcr.io/noeulnight/tokscale=ghcr.io/noeulnight/tokscale:latest@sha256:e7440b6cd8e522cb9638868836c9055802dcb0d2d862ee2fd66c160b085dfac7
