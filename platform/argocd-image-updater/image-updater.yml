@@ -205,6 +205,13 @@ spec:
           manifestTargets:
             kustomize:
               name: freikin/dawarich
+    - namePattern: tokscale
+      images:
+        - alias: tokscale
+          imageName: ghcr.io/noeulnight/tokscale:latest
+          manifestTargets:
+            kustomize:
+              name: ghcr.io/noeulnight/tokscale
     - namePattern: tunnel
       images:
         - alias: api
